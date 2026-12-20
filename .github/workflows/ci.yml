@@ -20,16 +20,16 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --dev
-      - run: uv run ruff check src tests
-      - run: uv run mypy src
-      - run: uv run pytest -v
-      - run: uv run python examples/quickstart_workflows.py
-      - run: uv run python examples/phase2_engineering_intelligence.py
-      - run: uv run python examples/phase3_spatial_engineering.py
-      - run: uv run python examples/phase4_scientific_intelligence.py
-      - run: uv run python examples/phase5_interoperability.py
-      - run: uv run esl --version
+      - run: uv sync --dev --extra studio
+      - run: uv run --extra studio ruff check src tests
+      - run: uv run --extra studio mypy src
+      - run: uv run --extra studio pytest -v
+      - run: uv run --extra studio python examples/quickstart_workflows.py
+      - run: uv run --extra studio python examples/phase2_engineering_intelligence.py
+      - run: uv run --extra studio python examples/phase3_spatial_engineering.py
+      - run: uv run --extra studio python examples/phase4_scientific_intelligence.py
+      - run: uv run --extra studio python examples/phase5_interoperability.py
+      - run: uv run --extra studio esl --version
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

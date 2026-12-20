@@ -1,0 +1,852 @@
+{
+  "$defs": {
+    "BoundaryCondition": {
+      "additionalProperties": false,
+      "description": "Validated engineering data contract for a simulation boundary condition.",
+      "properties": {
+        "schema_version": {
+          "const": "0.2.0",
+          "default": "0.2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "bc_id": {
+          "title": "Bc Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/BoundaryConditionCategory"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "region_id": {
+          "title": "Region Id",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expected_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Kind"
+        },
+        "vector_metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VectorMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenanceRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "bc_id",
+        "category",
+        "domain",
+        "region_id"
+      ],
+      "title": "BoundaryCondition",
+      "type": "object"
+    },
+    "BoundaryConditionCategory": {
+      "description": "Supported simulation boundary-condition categories.",
+      "enum": [
+        "prescribed_value",
+        "prescribed_flux",
+        "fixed_temperature",
+        "heat_flux",
+        "static_pressure",
+        "velocity_inlet",
+        "mass_flow_inlet",
+        "wall",
+        "fixed_displacement",
+        "applied_load",
+        "symmetry",
+        "periodic"
+      ],
+      "title": "BoundaryConditionCategory",
+      "type": "string"
+    },
+    "ConvergenceMetadata": {
+      "additionalProperties": false,
+      "description": "Solver residual tolerance and convergence status metadata.",
+      "properties": {
+        "residual_tolerance": {
+          "exclusiveMinimum": 0.0,
+          "title": "Residual Tolerance",
+          "type": "number"
+        },
+        "reported_converged": {
+          "default": false,
+          "title": "Reported Converged",
+          "type": "boolean"
+        },
+        "max_iterations": {
+          "exclusiveMinimum": 0,
+          "title": "Max Iterations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "residual_tolerance",
+        "max_iterations"
+      ],
+      "title": "ConvergenceMetadata",
+      "type": "object"
+    },
+    "EngineeringQuantitySchema": {
+      "additionalProperties": false,
+      "description": "Versioned JSON contract for an ESL EngineeringQuantity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "default": "0.1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dimension": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimension",
+          "type": "object"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Kind"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "unvalidated"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "dimension",
+        "provenance"
+      ],
+      "title": "EngineeringQuantitySchema",
+      "type": "object"
+    },
+    "InitialConditionMetadata": {
+      "additionalProperties": false,
+      "description": "Initial-condition field definitions.",
+      "properties": {
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EngineeringQuantitySchema"
+          },
+          "title": "Fields",
+          "type": "object"
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        }
+      },
+      "title": "InitialConditionMetadata",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "description": "Material identity and constitutive model metadata.",
+      "properties": {
+        "material_id": {
+          "title": "Material Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "constitutive_model": {
+          "$ref": "#/$defs/MaterialModel",
+          "default": "unspecified"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material_id",
+        "name"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "MaterialCondition": {
+      "additionalProperties": false,
+      "description": "Reference environmental/mechanical state for a material property.",
+      "properties": {
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "MaterialCondition",
+      "type": "object"
+    },
+    "MaterialModel": {
+      "description": "Declared constitutive model governing material property interpretation.",
+      "enum": [
+        "linear_isotropic_elastic",
+        "orthotropic_elastic",
+        "anisotropic",
+        "nonlinear_elastic",
+        "fluid_newtonian",
+        "unspecified"
+      ],
+      "title": "MaterialModel",
+      "type": "string"
+    },
+    "MaterialProperty": {
+      "additionalProperties": false,
+      "description": "Single material property backed by an ESL EngineeringQuantity.",
+      "properties": {
+        "property_id": {
+          "title": "Property Id",
+          "type": "string"
+        },
+        "quantity": {
+          "$ref": "#/$defs/EngineeringQuantitySchema"
+        },
+        "constitutive_model": {
+          "$ref": "#/$defs/MaterialModel",
+          "default": "unspecified"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Reference"
+        }
+      },
+      "required": [
+        "property_id",
+        "quantity"
+      ],
+      "title": "MaterialProperty",
+      "type": "object"
+    },
+    "MaterialPropertySet": {
+      "additionalProperties": false,
+      "description": "Collection of properties for a material with constitutive consistency validation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.2.0",
+          "default": "0.2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "material": {
+          "$ref": "#/$defs/Material"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/MaterialProperty"
+          },
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "material"
+      ],
+      "title": "MaterialPropertySet",
+      "type": "object"
+    },
+    "MeshMetadata": {
+      "additionalProperties": false,
+      "description": "Discretization mesh metadata (does not certify mesh quality).",
+      "properties": {
+        "spatial_dimension": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "title": "Spatial Dimension",
+          "type": "integer"
+        },
+        "cell_count": {
+          "exclusiveMinimum": 0,
+          "title": "Cell Count",
+          "type": "integer"
+        },
+        "length_unit": {
+          "default": "meter",
+          "title": "Length Unit",
+          "type": "string"
+        },
+        "min_cell_size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "spatial_dimension",
+        "cell_count"
+      ],
+      "title": "MeshMetadata",
+      "type": "object"
+    },
+    "NumericalMethodMetadata": {
+      "additionalProperties": false,
+      "description": "Declared numerical discretization and turbulence/constitutive model metadata.",
+      "properties": {
+        "discretization_scheme": {
+          "title": "Discretization Scheme",
+          "type": "string"
+        },
+        "time_integration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Integration"
+        },
+        "turbulence_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turbulence Model"
+        }
+      },
+      "required": [
+        "discretization_scheme"
+      ],
+      "title": "NumericalMethodMetadata",
+      "type": "object"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "Single immutable audit entry in a quantity's transformation history.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "from_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Unit"
+        },
+        "to_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Unit"
+        },
+        "from_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Value"
+        },
+        "to_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Value"
+        },
+        "software_version": {
+          "default": "0.4.0",
+          "title": "Software Version",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "Complete immutable provenance record serialized with an EngineeringQuantity.",
+      "properties": {
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind",
+          "default": "user_input"
+        },
+        "source_app": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source App"
+        },
+        "source_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Dataset"
+        },
+        "original_value": {
+          "title": "Original Value",
+          "type": "number"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEntry"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original_value",
+        "original_unit"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    },
+    "SimulationDomain": {
+      "description": "Supported simulation discipline categories.",
+      "enum": [
+        "cfd",
+        "structural",
+        "thermal",
+        "electromagnetic",
+        "general"
+      ],
+      "title": "SimulationDomain",
+      "type": "string"
+    },
+    "SolverMetadata": {
+      "additionalProperties": false,
+      "description": "Solver identification and time-stepping metadata.",
+      "properties": {
+        "solver_name": {
+          "title": "Solver Name",
+          "type": "string"
+        },
+        "solver_version": {
+          "title": "Solver Version",
+          "type": "string"
+        },
+        "steady_state": {
+          "default": true,
+          "title": "Steady State",
+          "type": "boolean"
+        },
+        "time_step": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "solver_name",
+        "solver_version"
+      ],
+      "title": "SolverMetadata",
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Origin classification of an engineering quantity.",
+      "enum": [
+        "measurement",
+        "solver",
+        "derived",
+        "estimated",
+        "ai_generated",
+        "user_input"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation lifecycle status of an engineering quantity.",
+      "enum": [
+        "valid",
+        "invalid",
+        "unvalidated"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    },
+    "VectorMetadata": {
+      "additionalProperties": false,
+      "description": "Component and reference-frame metadata for vector-valued boundary conditions.",
+      "properties": {
+        "components": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "reference_frame": {
+          "title": "Reference Frame",
+          "type": "string"
+        }
+      },
+      "required": [
+        "components",
+        "reference_frame"
+      ],
+      "title": "VectorMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned simulation metadata contract.",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "simulation_id": {
+      "title": "Simulation Id",
+      "type": "string"
+    },
+    "domain": {
+      "$ref": "#/$defs/SimulationDomain"
+    },
+    "solver": {
+      "$ref": "#/$defs/SolverMetadata"
+    },
+    "mesh": {
+      "$ref": "#/$defs/MeshMetadata"
+    },
+    "numerical_method": {
+      "$ref": "#/$defs/NumericalMethodMetadata"
+    },
+    "material_properties": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MaterialPropertySet"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "boundary_conditions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BoundaryCondition"
+      },
+      "title": "Boundary Conditions",
+      "type": "array"
+    },
+    "initial_conditions": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InitialConditionMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "convergence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConvergenceMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reference_frame": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Frame"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "simulation_id",
+    "domain",
+    "solver",
+    "mesh",
+    "numerical_method"
+  ],
+  "title": "SimulationMetadata",
+  "type": "object"
+}

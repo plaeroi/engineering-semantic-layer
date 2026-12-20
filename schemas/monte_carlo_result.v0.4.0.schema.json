@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "InvalidSamplePolicy": {
+      "description": "Policy for handling non-finite or failing model evaluations in Monte Carlo.",
+      "enum": [
+        "raise",
+        "record_and_exclude"
+      ],
+      "title": "InvalidSamplePolicy",
+      "type": "string"
+    },
+    "StatisticalSummary": {
+      "additionalProperties": false,
+      "description": "Sample statistics for a propagated scalar output.",
+      "properties": {
+        "sample_count": {
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "sample_std": {
+          "title": "Sample Std",
+          "type": "number"
+        },
+        "sample_variance": {
+          "title": "Sample Variance",
+          "type": "number"
+        },
+        "median": {
+          "title": "Median",
+          "type": "number"
+        },
+        "q025": {
+          "title": "Q025",
+          "type": "number"
+        },
+        "q975": {
+          "title": "Q975",
+          "type": "number"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "skewness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skewness"
+        },
+        "excess_kurtosis": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Kurtosis"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sample_count",
+        "mean",
+        "sample_std",
+        "sample_variance",
+        "median",
+        "q025",
+        "q975",
+        "minimum",
+        "maximum",
+        "unit"
+      ],
+      "title": "StatisticalSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Result of reproducible Monte Carlo uncertainty propagation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "output_name": {
+      "title": "Output Name",
+      "type": "string"
+    },
+    "output_unit": {
+      "title": "Output Unit",
+      "type": "string"
+    },
+    "requested_samples": {
+      "title": "Requested Samples",
+      "type": "integer"
+    },
+    "valid_samples": {
+      "title": "Valid Samples",
+      "type": "integer"
+    },
+    "invalid_samples": {
+      "title": "Invalid Samples",
+      "type": "integer"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "invalid_sample_policy": {
+      "$ref": "#/$defs/InvalidSamplePolicy"
+    },
+    "summary": {
+      "$ref": "#/$defs/StatisticalSummary"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "output_name",
+    "output_unit",
+    "requested_samples",
+    "valid_samples",
+    "invalid_samples",
+    "seed",
+    "invalid_sample_policy",
+    "summary",
+    "assumptions"
+  ],
+  "title": "MonteCarloResult",
+  "type": "object"
+}

@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "DeclaredUncertainty": {
+      "additionalProperties": false,
+      "description": "Declared measurement uncertainty (without propagation in v0.2.0).",
+      "properties": {
+        "standard_uncertainty": {
+          "$ref": "#/$defs/EngineeringQuantitySchema"
+        },
+        "coverage_factor": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Factor"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "standard_uncertainty"
+      ],
+      "title": "DeclaredUncertainty",
+      "type": "object"
+    },
+    "EngineeringQuantitySchema": {
+      "additionalProperties": false,
+      "description": "Versioned JSON contract for an ESL EngineeringQuantity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "default": "0.1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dimension": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimension",
+          "type": "object"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Kind"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "unvalidated"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "dimension",
+        "provenance"
+      ],
+      "title": "EngineeringQuantitySchema",
+      "type": "object"
+    },
+    "InstrumentMetadata": {
+      "additionalProperties": false,
+      "description": "Metadata describing the measurement instrument.",
+      "properties": {
+        "instrument_id": {
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "calibration_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Reference"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "instrument_id",
+        "name"
+      ],
+      "title": "InstrumentMetadata",
+      "type": "object"
+    },
+    "MeasurementCondition": {
+      "additionalProperties": false,
+      "description": "Environmental conditions recorded during measurement.",
+      "properties": {
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineeringQuantitySchema"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "MeasurementCondition",
+      "type": "object"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "Single immutable audit entry in a quantity's transformation history.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "from_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Unit"
+        },
+        "to_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Unit"
+        },
+        "from_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Value"
+        },
+        "to_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Value"
+        },
+        "software_version": {
+          "default": "0.2.0",
+          "title": "Software Version",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "Complete immutable provenance record serialized with an EngineeringQuantity.",
+      "properties": {
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind",
+          "default": "user_input"
+        },
+        "source_app": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source App"
+        },
+        "source_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Dataset"
+        },
+        "original_value": {
+          "title": "Original Value",
+          "type": "number"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEntry"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original_value",
+        "original_unit"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Origin classification of an engineering quantity.",
+      "enum": [
+        "measurement",
+        "solver",
+        "derived",
+        "estimated",
+        "ai_generated",
+        "user_input"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation lifecycle status of an engineering quantity.",
+      "enum": [
+        "valid",
+        "invalid",
+        "unvalidated"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Experimental measurement contract preserving measurement provenance and uncertainty.",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0",
+      "default": "0.2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "measurement_id": {
+      "title": "Measurement Id",
+      "type": "string"
+    },
+    "quantity": {
+      "$ref": "#/$defs/EngineeringQuantitySchema"
+    },
+    "instrument": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InstrumentMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "timestamp_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestamp Utc"
+    },
+    "sampling_rate_hz": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sampling Rate Hz"
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MeasurementCondition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "uncertainty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DeclaredUncertainty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Reference"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "measurement_id",
+    "quantity"
+  ],
+  "title": "Measurement",
+  "type": "object"
+}

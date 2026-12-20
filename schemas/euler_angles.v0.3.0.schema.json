@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable Euler-angle representation with explicit sequence, convention, and unit.",
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0",
+      "default": "0.3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "angles": {
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Angles",
+      "type": "array"
+    },
+    "sequence": {
+      "title": "Sequence",
+      "type": "string"
+    },
+    "intrinsic": {
+      "title": "Intrinsic",
+      "type": "boolean"
+    },
+    "unit": {
+      "default": "rad",
+      "enum": [
+        "rad",
+        "deg"
+      ],
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "required": [
+    "angles",
+    "sequence",
+    "intrinsic"
+  ],
+  "title": "EulerAngles",
+  "type": "object"
+}

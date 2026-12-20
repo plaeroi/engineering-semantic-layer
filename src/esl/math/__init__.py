@@ -1,0 +1,51 @@
+"""Numerical diagnostics and engineering mathematics modules for ESL v0.8.0."""
+
+from esl.math.diagnostics import (
+    MatrixConditioningReport,
+    NumericalDiagnosticReport,
+    compute_error_metrics,
+    diagnose_linear_system,
+    diagnose_matrix_conditioning,
+)
+from esl.math.engineering import (
+    DecompositionResult,
+    EigenAnalysisResult,
+    IntegrationResult,
+    InterpolationResult,
+    LinearSolveResult,
+    RootSolveResult,
+    cholesky_decompose,
+    eigen_analysis,
+    integrate_callable,
+    integrate_samples,
+    interpolate_1d,
+    lu_decompose,
+    qr_decompose,
+    solve_linear_system,
+    solve_nonlinear_root,
+    svd_decompose,
+)
+
+__all__ = [
+    "DecompositionResult",
+    "EigenAnalysisResult",
+    "IntegrationResult",
+    "InterpolationResult",
+    "LinearSolveResult",
+    "MatrixConditioningReport",
+    "NumericalDiagnosticReport",
+    "RootSolveResult",
+    "cholesky_decompose",
+    "compute_error_metrics",
+    "diagnose_linear_system",
+    "diagnose_matrix_conditioning",
+    "eigen_analysis",
+    "integrate_callable",
+    "integrate_samples",
+    "interpolate_1d",
+    "lu_decompose",
+    "qr_decompose",
+    "solve_linear_system",
+    "solve_nonlinear_root",
+    "svd_decompose",
+]

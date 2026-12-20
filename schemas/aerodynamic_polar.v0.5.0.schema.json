@@ -1,0 +1,339 @@
+{
+  "$defs": {
+    "EngineeringQuantitySchema": {
+      "additionalProperties": false,
+      "description": "Versioned JSON contract for an ESL EngineeringQuantity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "default": "0.1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dimension": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimension",
+          "type": "object"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Kind"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "unvalidated"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "dimension",
+        "provenance"
+      ],
+      "title": "EngineeringQuantitySchema",
+      "type": "object"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "Single immutable audit entry in a quantity's transformation history.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "from_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Unit"
+        },
+        "to_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Unit"
+        },
+        "from_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Value"
+        },
+        "to_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Value"
+        },
+        "software_version": {
+          "default": "0.5.0",
+          "title": "Software Version",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "Complete immutable provenance record serialized with an EngineeringQuantity.",
+      "properties": {
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind",
+          "default": "user_input"
+        },
+        "source_app": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source App"
+        },
+        "source_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Dataset"
+        },
+        "original_value": {
+          "title": "Original Value",
+          "type": "number"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEntry"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original_value",
+        "original_unit"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Origin classification of an engineering quantity.",
+      "enum": [
+        "measurement",
+        "solver",
+        "derived",
+        "estimated",
+        "ai_generated",
+        "user_input"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation lifecycle status of an engineering quantity.",
+      "enum": [
+        "valid",
+        "invalid",
+        "unvalidated"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Generic aerodynamic polar interchange contract (for future Airfoil Studio integration).",
+  "properties": {
+    "schema_version": {
+      "const": "0.5.0",
+      "default": "0.5.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "airfoil_name": {
+      "title": "Airfoil Name",
+      "type": "string"
+    },
+    "chord": {
+      "$ref": "#/$defs/EngineeringQuantitySchema"
+    },
+    "reference_area": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EngineeringQuantitySchema"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reynolds_number": {
+      "$ref": "#/$defs/EngineeringQuantitySchema"
+    },
+    "mach_number": {
+      "$ref": "#/$defs/EngineeringQuantitySchema"
+    },
+    "alpha_deg": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Alpha Deg",
+      "type": "array"
+    },
+    "cl": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Cl",
+      "type": "array"
+    },
+    "cd": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Cd",
+      "type": "array"
+    },
+    "cm": {
+      "default": [],
+      "items": {
+        "type": "number"
+      },
+      "title": "Cm",
+      "type": "array"
+    },
+    "is_synthetic_or_interchange_only": {
+      "const": true,
+      "default": true,
+      "title": "Is Synthetic Or Interchange Only",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "airfoil_name",
+    "chord",
+    "reynolds_number",
+    "mach_number",
+    "alpha_deg",
+    "cl",
+    "cd"
+  ],
+  "title": "AerodynamicPolarContract",
+  "type": "object"
+}

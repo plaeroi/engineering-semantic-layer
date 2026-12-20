@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "FrameCategory": {
+      "description": "Engineering classification of a Cartesian reference frame.",
+      "enum": [
+        "global",
+        "local",
+        "body_fixed",
+        "inertial",
+        "earth_fixed",
+        "geometry_local"
+      ],
+      "title": "FrameCategory",
+      "type": "string"
+    },
+    "Handedness": {
+      "description": "Coordinate system handedness.",
+      "enum": [
+        "right_handed",
+        "left_handed"
+      ],
+      "title": "Handedness",
+      "type": "string"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "Single immutable audit entry in a quantity's transformation history.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "from_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Unit"
+        },
+        "to_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Unit"
+        },
+        "from_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Value"
+        },
+        "to_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Value"
+        },
+        "software_version": {
+          "default": "0.3.0",
+          "title": "Software Version",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "Complete immutable provenance record serialized with an EngineeringQuantity.",
+      "properties": {
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind",
+          "default": "user_input"
+        },
+        "source_app": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source App"
+        },
+        "source_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Dataset"
+        },
+        "original_value": {
+          "title": "Original Value",
+          "type": "number"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEntry"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original_value",
+        "original_unit"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Origin classification of an engineering quantity.",
+      "enum": [
+        "measurement",
+        "solver",
+        "derived",
+        "estimated",
+        "ai_generated",
+        "user_input"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable definition of an explicit 3D Cartesian reference frame.",
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0",
+      "default": "0.3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "frame_id": {
+      "minLength": 1,
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/FrameCategory"
+    },
+    "handedness": {
+      "$ref": "#/$defs/Handedness",
+      "default": "right_handed"
+    },
+    "axes": {
+      "default": [
+        "+X",
+        "+Y",
+        "+Z"
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Axes",
+      "type": "array"
+    },
+    "origin_description": {
+      "default": "Origin (0, 0, 0)",
+      "title": "Origin Description",
+      "type": "string"
+    },
+    "length_unit": {
+      "default": "meter",
+      "title": "Length Unit",
+      "type": "string"
+    },
+    "parent_frame_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Frame Id"
+    },
+    "assumptions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "frame_id",
+    "name",
+    "category"
+  ],
+  "title": "ReferenceFrame",
+  "type": "object"
+}

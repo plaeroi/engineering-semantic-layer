@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --dev
+      - run: uv run ruff check src tests
+      - run: uv run mypy src
+      - run: uv run pytest -v
+      - run: uv run python examples/quickstart_workflows.py
+      - run: uv run python examples/phase2_engineering_intelligence.py
+      - run: uv run python examples/phase3_spatial_engineering.py
+      - run: uv run python examples/phase4_scientific_intelligence.py
+      - run: uv run python examples/phase5_interoperability.py
+      - run: uv run esl --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test packages/esl-ts/tests/interop.test.ts
+      - run: uv build
+        if: matrix.python-version == '3.13' && runner.os == 'Linux'
+
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high

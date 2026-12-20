@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable unit quaternion in scalar-last [x, y, z, w] convention.",
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0",
+      "default": "0.3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "convention": {
+      "const": "xyzw",
+      "default": "xyzw",
+      "title": "Convention",
+      "type": "string"
+    },
+    "xyzw": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Xyzw",
+      "type": "array"
+    }
+  },
+  "required": [
+    "xyzw"
+  ],
+  "title": "Quaternion",
+  "type": "object"
+}

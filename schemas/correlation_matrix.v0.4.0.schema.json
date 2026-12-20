@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable, validated correlation matrix with unit diagonal and entries in [-1, 1].",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "variable_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Variable Names",
+      "type": "array"
+    },
+    "matrix": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Matrix",
+      "type": "array"
+    }
+  },
+  "required": [
+    "variable_names",
+    "matrix"
+  ],
+  "title": "CorrelationMatrix",
+  "type": "object"
+}

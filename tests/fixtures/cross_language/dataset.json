@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.2.0",
+  "dataset_id": "wing-01",
+  "description": "",
+  "fields": {
+    "span": {
+      "schema_version": "0.1.0",
+      "value": 3.5300000000000002,
+      "unit": "meter",
+      "dimension": {
+        "M": "0",
+        "L": "1",
+        "T": "0",
+        "I": "0",
+        "Theta": "0",
+        "N": "0",
+        "J": "0"
+      },
+      "quantity_kind": "length",
+      "precision": null,
+      "uncertainty": null,
+      "reference_frame": null,
+      "provenance": {
+        "source_kind": "measurement",
+        "source_app": "CAD",
+        "source_dataset": null,
+        "original_value": 3530.0,
+        "original_unit": "millimeter",
+        "history": [
+          {
+            "timestamp_utc": "2026-12-12T08:24:02.477496Z",
+            "operation": "create",
+            "from_unit": null,
+            "to_unit": "millimeter",
+            "from_value": null,
+            "to_value": 3530.0,
+            "software_version": "0.5.0",
+            "note": null
+          },
+          {
+            "timestamp_utc": "2026-12-12T08:24:02.478477Z",
+            "operation": "convert",
+            "from_unit": "millimeter",
+            "to_unit": "meter",
+            "from_value": 3530.0,
+            "to_value": 3.5300000000000002,
+            "software_version": "0.5.0",
+            "note": null
+          }
+        ]
+      },
+      "validation_status": "unvalidated"
+    }
+  },
+  "conditions": {},
+  "source_metadata": {},
+  "provenance": null
+}

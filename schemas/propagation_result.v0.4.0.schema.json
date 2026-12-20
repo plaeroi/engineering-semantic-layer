@@ -1,0 +1,576 @@
+{
+  "$defs": {
+    "DistributionSpecification": {
+      "additionalProperties": false,
+      "description": "Validated probability distribution specification.",
+      "properties": {
+        "distribution_type": {
+          "$ref": "#/$defs/DistributionType"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "lognormal_space": {
+          "anyOf": [
+            {
+              "const": "underlying_normal",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lognormal Space"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "distribution_type",
+        "parameters",
+        "unit"
+      ],
+      "title": "DistributionSpecification",
+      "type": "object"
+    },
+    "DistributionType": {
+      "description": "Supported probability distribution types.",
+      "enum": [
+        "normal",
+        "uniform",
+        "triangular",
+        "lognormal",
+        "deterministic"
+      ],
+      "title": "DistributionType",
+      "type": "string"
+    },
+    "EngineeringQuantitySchema": {
+      "additionalProperties": false,
+      "description": "Versioned JSON contract for an ESL EngineeringQuantity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "default": "0.1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dimension": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimension",
+          "type": "object"
+        },
+        "quantity_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Kind"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        },
+        "reference_frame": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Frame"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceRecord"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "unvalidated"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "dimension",
+        "provenance"
+      ],
+      "title": "EngineeringQuantitySchema",
+      "type": "object"
+    },
+    "ProvenanceEntry": {
+      "additionalProperties": false,
+      "description": "Single immutable audit entry in a quantity's transformation history.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "from_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Unit"
+        },
+        "to_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Unit"
+        },
+        "from_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Value"
+        },
+        "to_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Value"
+        },
+        "software_version": {
+          "default": "0.4.0",
+          "title": "Software Version",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "operation"
+      ],
+      "title": "ProvenanceEntry",
+      "type": "object"
+    },
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "Complete immutable provenance record serialized with an EngineeringQuantity.",
+      "properties": {
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind",
+          "default": "user_input"
+        },
+        "source_app": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source App"
+        },
+        "source_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Dataset"
+        },
+        "original_value": {
+          "title": "Original Value",
+          "type": "number"
+        },
+        "original_unit": {
+          "title": "Original Unit",
+          "type": "string"
+        },
+        "history": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ProvenanceEntry"
+          },
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original_value",
+        "original_unit"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    },
+    "SourceKind": {
+      "description": "Origin classification of an engineering quantity.",
+      "enum": [
+        "measurement",
+        "solver",
+        "derived",
+        "estimated",
+        "ai_generated",
+        "user_input"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "StandardUncertainty": {
+      "additionalProperties": false,
+      "description": "Nonnegative absolute standard uncertainty with explicit physical dimension and source type.",
+      "properties": {
+        "value": {
+          "minimum": 0.0,
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "dimension": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dimension",
+          "type": "object"
+        },
+        "source_type": {
+          "$ref": "#/$defs/UncertaintySourceType",
+          "default": "measurement"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "dimension"
+      ],
+      "title": "StandardUncertainty",
+      "type": "object"
+    },
+    "UncertainQuantity": {
+      "additionalProperties": false,
+      "description": "Immutable engineering quantity paired with its standard uncertainty and optional distribution.",
+      "properties": {
+        "schema_version": {
+          "const": "0.4.0",
+          "default": "0.4.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "nominal": {
+          "$ref": "#/$defs/EngineeringQuantitySchema"
+        },
+        "standard_uncertainty": {
+          "$ref": "#/$defs/StandardUncertainty"
+        },
+        "distribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DistributionSpecification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nominal",
+        "standard_uncertainty"
+      ],
+      "title": "UncertainQuantity",
+      "type": "object"
+    },
+    "UncertaintyBudget": {
+      "additionalProperties": false,
+      "description": "Structured uncertainty budget for a propagated output.",
+      "properties": {
+        "schema_version": {
+          "const": "0.4.0",
+          "default": "0.4.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "output_name": {
+          "title": "Output Name",
+          "type": "string"
+        },
+        "output_unit": {
+          "title": "Output Unit",
+          "type": "string"
+        },
+        "combined_standard_uncertainty": {
+          "minimum": 0.0,
+          "title": "Combined Standard Uncertainty",
+          "type": "number"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/UncertaintyBudgetEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "is_correlated": {
+          "title": "Is Correlated",
+          "type": "boolean"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "output_name",
+        "output_unit",
+        "combined_standard_uncertainty",
+        "entries",
+        "is_correlated"
+      ],
+      "title": "UncertaintyBudget",
+      "type": "object"
+    },
+    "UncertaintyBudgetEntry": {
+      "additionalProperties": false,
+      "description": "Single input contribution row in an uncertainty budget.",
+      "properties": {
+        "variable_name": {
+          "title": "Variable Name",
+          "type": "string"
+        },
+        "sensitivity_coefficient": {
+          "title": "Sensitivity Coefficient",
+          "type": "number"
+        },
+        "input_standard_uncertainty": {
+          "minimum": 0.0,
+          "title": "Input Standard Uncertainty",
+          "type": "number"
+        },
+        "input_unit": {
+          "title": "Input Unit",
+          "type": "string"
+        },
+        "variance_contribution": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variance Contribution"
+        }
+      },
+      "required": [
+        "variable_name",
+        "sensitivity_coefficient",
+        "input_standard_uncertainty",
+        "input_unit"
+      ],
+      "title": "UncertaintyBudgetEntry",
+      "type": "object"
+    },
+    "UncertaintySourceType": {
+      "description": "Classification of uncertainty origin.",
+      "enum": [
+        "measurement",
+        "numerical_discretization",
+        "model_form",
+        "parameter",
+        "sampling",
+        "instrument_resolution"
+      ],
+      "title": "UncertaintySourceType",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation lifecycle status of an engineering quantity.",
+      "enum": [
+        "valid",
+        "invalid",
+        "unvalidated"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Result of first-order uncertainty propagation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/UncertainQuantity"
+    },
+    "method": {
+      "const": "first_order",
+      "default": "first_order",
+      "title": "Method",
+      "type": "string"
+    },
+    "sensitivities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Sensitivities",
+      "type": "object"
+    },
+    "budget": {
+      "$ref": "#/$defs/UncertaintyBudget"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "output",
+    "sensitivities",
+    "budget",
+    "assumptions"
+  ],
+  "title": "PropagationResult",
+  "type": "object"
+}

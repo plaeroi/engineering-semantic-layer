@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "PiGroup": {
+      "additionalProperties": false,
+      "description": "Single dimensionless Pi group with exact rational exponents.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "exponents": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Exponents",
+          "type": "object"
+        },
+        "expression": {
+          "title": "Expression",
+          "type": "string"
+        },
+        "is_dimensionless": {
+          "title": "Is Dimensionless",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "exponents",
+        "expression",
+        "is_dimensionless"
+      ],
+      "title": "PiGroup",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured report from Buckingham Pi dimensional reduction.",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "variables": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Variables",
+      "type": "array"
+    },
+    "dimensional_matrix_rank": {
+      "title": "Dimensional Matrix Rank",
+      "type": "integer"
+    },
+    "null_space_dimension": {
+      "title": "Null Space Dimension",
+      "type": "integer"
+    },
+    "pi_groups": {
+      "items": {
+        "$ref": "#/$defs/PiGroup"
+      },
+      "title": "Pi Groups",
+      "type": "array"
+    },
+    "repeating_variables": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repeating Variables"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "variables",
+    "dimensional_matrix_rank",
+    "null_space_dimension",
+    "pi_groups",
+    "assumptions"
+  ],
+  "title": "DimensionalAnalysisReport",
+  "type": "object"
+}

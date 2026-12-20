@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "description": "Immutable, unit-aware, positive-semidefinite covariance matrix.",
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0",
+      "default": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "variable_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Variable Names",
+      "type": "array"
+    },
+    "units": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Units",
+      "type": "array"
+    },
+    "matrix": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Matrix",
+      "type": "array"
+    }
+  },
+  "required": [
+    "variable_names",
+    "units",
+    "matrix"
+  ],
+  "title": "CovarianceMatrix",
+  "type": "object"
+}

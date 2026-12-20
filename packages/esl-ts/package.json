@@ -1,0 +1,13 @@
+{
+  "name": "@esl/interoperability-sdk",
+  "version": "0.5.0",
+  "type": "module",
+  "description": "TypeScript interoperability bindings and runtime structural validators for Engineering Semantic Layer (ESL).",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts"
+  }
+}

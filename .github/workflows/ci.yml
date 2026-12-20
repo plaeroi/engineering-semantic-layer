@@ -30,7 +30,7 @@ jobs:
       - run: uv run --extra studio python examples/phase4_scientific_intelligence.py
       - run: uv run --extra studio python examples/phase5_interoperability.py
       - run: uv run --extra studio esl --version
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - run: node --test packages/esl-ts/tests/interop.test.ts
@@ -45,7 +45,7 @@ jobs:
         working-directory: studio
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
